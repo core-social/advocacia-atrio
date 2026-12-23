@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19233e">
+  <meta name="description" content="Átrio Advocacia Estratégica — clareza, critério e presença para decisões jurídicas que importam.">
+  <title>Átrio Advocacia — Clareza para decisões que importam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #19233e;
+      --navy-2: #24304e;
+      --navy-3: #303c5a;
+      --gold: #c9a77d;
+      --gold-bright: #e3c59a;
+      --ivory: #f3f0e9;
+      --paper: #ebe7df;
+      --white: #fcfbf8;
+      --ink: #202b45;
+      --muted: #777972;
+      --line: rgba(25,35,62,.14);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", Arial, sans-serif;
+      --ease: cubic-bezier(.2,.72,.22,1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; background: var(--ivory); }
+    body { margin: 0; color: var(--ink); background: var(--ivory); font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: .01em; overflow-x: hidden; }
+    body.menu-open { overflow: hidden; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    ::selection { color: var(--navy); background: var(--gold-bright); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .skip-link { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 12px 16px; color: var(--navy); background: var(--white); transform: translateY(-150%); }
+    .skip-link:focus { transform: translateY(0); }
+    .grain { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .055; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.36'/%3E%3C/svg%3E"); }
+    .topline { height: 5px; background: linear-gradient(90deg,var(--navy) 0 28%,var(--gold) 28% 47%,#d6d6d2 47% 70%,#e4dece 70% 100%); }
+    .site-header { position: sticky; top: 0; z-index: 40; display: flex; height: 82px; align-items: center; justify-content: space-between; gap: 28px; padding: 0 5.2vw; color: var(--ivory); background: rgba(25,35,62,.97); border-bottom: 1px solid rgba(227,197,154,.24); backdrop-filter: blur(18px); }
+    .brand { display: inline-flex; flex: none; align-items: center; gap: 12px; }
+    .brand-mark { width: 40px; height: 46px; overflow: visible; color: var(--gold-bright); }
+    .brand-copy { display: grid; gap: 4px; }
+    .brand-name { font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: .8; letter-spacing: .08em; }
+    .brand-sub { color: #c5c1b9; font-size: 7px; letter-spacing: .25em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px,2.5vw,40px); color: #e2dfd8; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .nav-links a { position: relative; padding: 10px 0; transition: color .25s ease; }
+    .nav-links a:after { position: absolute; right: 0; bottom: 3px; left: 0; height: 1px; background: var(--gold); content: ""; transform: scaleX(0); transform-origin: right; transition: transform .3s var(--ease); }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .nav-links a:hover:after { transform: scaleX(1); transform-origin: left; }
+    .nav-cta { display: inline-flex; align-items: center; gap: 14px; padding: 13px 17px; color: var(--gold-bright); border: 1px solid rgba(227,197,154,.64); font-size: 8px; letter-spacing: .14em; text-transform: uppercase; transition: color .25s, background .25s, border-color .25s; }
+    .nav-cta:hover { color: var(--navy); background: var(--gold-bright); border-color: var(--gold-bright); }
+    .menu-toggle { display: none; align-items: center; gap: 10px; padding: 11px 0 11px 11px; color: var(--ivory); background: none; border: 0; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; cursor: pointer; }
+    .menu-toggle i, .menu-toggle i:after { display: block; width: 19px; height: 1px; background: var(--gold-bright); content: ""; }
+    .menu-toggle i { position: relative; }
+    .menu-toggle i:after { position: absolute; top: 6px; left: 0; }
+
+    .hero { position: relative; display: grid; min-height: min(790px,calc(100svh - 87px)); min-height: max(650px,calc(100svh - 87px)); grid-template-columns: 51.5% 48.5%; overflow: hidden; color: var(--ivory); background: var(--navy); isolation: isolate; }
+    .hero-copy { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: center; padding: 76px 5vw 108px 9.5vw; }
+    .hero-copy:before { position: absolute; top: 6%; left: -23vw; width: min(48vw,690px); aspect-ratio: 1; border: 1px solid rgba(227,197,154,.14); border-radius: 50%; box-shadow: 0 0 0 45px rgba(227,197,154,.026),0 0 0 104px rgba(227,197,154,.018); content: ""; pointer-events: none; }
+    .hero-copy:after { position: absolute; right: -48px; bottom: -84px; width: 320px; height: 320px; border: 1px solid rgba(227,197,154,.12); border-radius: 50%; box-shadow: inset 0 0 70px rgba(227,197,154,.045),0 0 75px rgba(7,13,30,.24); content: ""; pointer-events: none; }
+    .eyebrow { font-size: 8px; font-weight: 600; letter-spacing: .23em; text-transform: uppercase; }
+    .hero-kicker { position: relative; display: flex; align-items: center; gap: 13px; margin: 0 0 27px; color: var(--gold-bright); }
+    .hero-kicker:before { width: 34px; height: 1px; background: var(--gold); content: ""; }
+    h1 { position: relative; max-width: 710px; margin: 0; font-family: var(--serif); font-size: clamp(59px,7.4vw,118px); font-weight: 300; letter-spacing: -.05em; line-height: .76; }
+    h1 em { color: var(--gold-bright); font-weight: 300; }
+    .hero-description { position: relative; max-width: 370px; margin: 30px 0 34px; color: #c9c9c6; font-size: 11px; line-height: 2; }
+    .hero-actions { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 25px; }
+    .button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 17px; padding: 0 20px; color: var(--navy); background: linear-gradient(135deg,#e0c398,#c7a277); border: 1px solid rgba(255,255,255,.22); box-shadow: 0 8px 24px rgba(3,7,17,.18),inset 0 1px rgba(255,255,255,.35); font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; transition: transform .35s var(--ease), box-shadow .35s, filter .35s; }
+    .button:hover { transform: translateY(-3px); filter: brightness(1.06); box-shadow: 0 15px 32px rgba(3,7,17,.24),inset 0 1px rgba(255,255,255,.35); }
+    .button-arrow { font-size: 16px; line-height: 0; }
+    .text-link { padding-bottom: 5px; color: #d3d1cc; border-bottom: 1px solid rgba(211,209,204,.5); font-size: 9px; letter-spacing: .1em; transition: color .25s,border-color .25s; }
+    .text-link:hover { color: var(--gold-bright); border-color: var(--gold-bright); }
+    .hero-meta { position: absolute; z-index: 3; bottom: 34px; left: 9.5vw; display: flex; align-items: center; gap: 10px; color: #aaa9a5; font-size: 8px; letter-spacing: .17em; text-transform: uppercase; }
+    .hero-meta:before { width: 27px; height: 1px; background: var(--gold); content: ""; }
+    .hero-visual { position: relative; min-height: 650px; overflow: hidden; perspective: 1200px; }
+    .hero-visual > img { position: absolute; inset: 0; object-position: 52% 38%; filter: saturate(.65) contrast(1.05) brightness(.82); transform: scale(1.055); animation: arrive 1.7s var(--ease) both; }
+    .hero-visual:before { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg,var(--navy) 0,rgba(25,35,62,.32) 23%,rgba(25,35,62,.02) 57%),linear-gradient(0deg,rgba(14,22,41,.66),transparent 42%),linear-gradient(180deg,rgba(14,22,41,.15),transparent 25%); content: ""; pointer-events: none; }
+    .hero-visual:after { position: absolute; z-index: 1; inset: 21px 22px 21px 0; border: 1px solid rgba(227,197,154,.48); content: ""; pointer-events: none; }
+    .hero-image-note { position: absolute; z-index: 2; right: 5.5vw; bottom: 42px; color: rgba(250,248,241,.8); font-size: 7px; letter-spacing: .19em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .hero-glass { position: absolute; z-index: 4; right: 7.2vw; bottom: 98px; display: flex; width: min(282px,31vw); align-items: center; gap: 16px; padding: 16px 17px; color: var(--white); background: linear-gradient(135deg,rgba(252,251,248,.19),rgba(252,251,248,.055)); border: 1px solid rgba(255,255,255,.27); box-shadow: 0 18px 55px rgba(4,9,20,.3),inset 0 1px rgba(255,255,255,.22); backdrop-filter: blur(22px) saturate(1.15); transform: perspective(700px) rotateY(-7deg) rotateX(2deg); transition: transform .4s var(--ease); }
+    .hero-glass:hover { transform: perspective(700px) rotateY(-2deg) rotateX(0) translateY(-4px); }
+    .glass-icon { display: grid; width: 42px; height: 42px; flex: none; place-items: center; color: var(--gold-bright); border: 1px solid rgba(227,197,154,.6); border-radius: 50%; }
+    .glass-icon svg { width: 21px; height: 23px; }
+    .glass-copy strong { display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 18px; font-weight: 400; }
+    .glass-copy span { display: block; color: #d4d2ce; font-size: 8px; line-height: 1.65; }
+    .hero-seal { position: absolute; z-index: 3; top: 10%; right: 10%; display: grid; width: 98px; height: 98px; place-items: center; color: var(--gold-bright); border: 1px solid rgba(227,197,154,.68); border-radius: 50%; background: radial-gradient(circle at 32% 25%,rgba(255,255,255,.18),rgba(255,255,255,.035) 46%,rgba(25,35,62,.27) 100%); box-shadow: 0 17px 45px rgba(3,7,17,.25),inset 0 1px rgba(255,255,255,.28),inset 0 -12px 25px rgba(3,7,17,.15); backdrop-filter: blur(8px); transform: perspective(600px) rotateY(-16deg) rotateZ(-9deg); animation: sealFloat 6s ease-in-out infinite; }
+    .hero-seal svg { width: 48px; height: 52px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+    .hero-bubble { position: absolute; z-index: 2; border-radius: 50%; background: radial-gradient(circle at 28% 22%,rgba(255,255,255,.55),rgba(255,255,255,.14) 17%,rgba(204,218,231,.065) 38%,rgba(227,197,154,.08) 70%,rgba(255,255,255,.18)); border: 1px solid rgba(255,255,255,.2); box-shadow: inset -9px -13px 27px rgba(8,16,33,.18),inset 4px 5px 12px rgba(255,255,255,.14),0 17px 35px rgba(4,9,20,.22); filter: blur(.1px); pointer-events: none; }
+    .bubble-a { top: 24%; left: 12%; width: 76px; height: 76px; animation: floatA 8s ease-in-out infinite; }
+    .bubble-b { right: 8%; bottom: 33%; width: 31px; height: 31px; opacity: .72; animation: floatB 6s ease-in-out infinite; }
+    .bubble-c { right: 32%; top: 20%; width: 16px; height: 16px; opacity: .78; animation: floatA 5.5s ease-in-out infinite reverse; }
+    @keyframes arrive { from { opacity: .45; transform: scale(1.12); } to { opacity: 1; transform: scale(1.055); } }
+    @keyframes sealFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+    @keyframes floatA { 0%,100% { translate: 0 0; } 50% { translate: 7px -13px; } }
+    @keyframes floatB { 0%,100% { translate: 0 0; } 50% { translate: -6px 11px; } }
+
+    .marquee { position: relative; z-index: 3; overflow: hidden; padding: 17px 0 16px; background: linear-gradient(110deg,#e9e5dd,#f0ede7 42%,#e4e0d7); border-bottom: 1px solid #d4cfc5; box-shadow: inset 0 1px rgba(255,255,255,.75); }
+    .marquee-track { display: flex; width: max-content; align-items: center; animation: marquee 38s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item { display: flex; align-items: center; gap: 24px; padding: 0 22px; color: #666b74; font-family: var(--serif); font-size: 21px; font-style: italic; white-space: nowrap; }
+    .marquee-item svg { width: 14px; height: 18px; color: var(--gold); }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    .intro { position: relative; display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 9vw; padding: 145px 10vw 150px; overflow: hidden; }
+    .intro:after { position: absolute; right: 0; bottom: -36px; color: rgba(25,35,62,.028); content: "A"; font-family: var(--serif); font-size: 450px; line-height: .7; pointer-events: none; }
+    .intro-photo { position: relative; z-index: 1; height: 580px; transform-style: preserve-3d; }
+    .intro-photo img { object-position: 50% 48%; filter: saturate(.72) contrast(1.02); }
+    .intro-photo:before { position: absolute; z-index: 2; top: 17px; left: -17px; width: 54%; height: 74%; border: 1px solid rgba(201,167,125,.8); content: ""; pointer-events: none; }
+    .photo-caption { position: absolute; z-index: 3; right: -21px; bottom: 25px; width: 185px; padding: 18px 20px; color: var(--gold-bright); background: var(--navy); box-shadow: 0 16px 34px rgba(20,30,50,.18); font-family: var(--serif); font-size: 19px; font-style: italic; line-height: 1; }
+    .photo-caption small { display: block; margin-top: 10px; color: #c9c5be; font-family: var(--sans); font-size: 7px; font-style: normal; letter-spacing: .17em; text-transform: uppercase; }
+    .section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; color: #887b68; }
+    .section-label:before { width: 26px; height: 1px; flex: none; background: var(--gold); content: ""; }
+    h2 { margin: 0; font-family: var(--serif); font-size: clamp(46px,5.3vw,80px); font-weight: 300; letter-spacing: -.045em; line-height: .85; }
+    h2 em { color: #9c7953; font-weight: 300; }
+    .intro-copy { position: relative; z-index: 1; max-width: 540px; }
+    .intro-copy p, .approach-copy p { margin: 25px 0; color: #696b69; font-size: 11px; line-height: 2.05; }
+    .intro-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 22px; margin: 32px 0 33px; padding: 0; list-style: none; }
+    .intro-list li { display: flex; align-items: center; gap: 10px; color: #4d5360; font-size: 9px; letter-spacing: .03em; }
+    .intro-list li:before { width: 6px; height: 6px; flex: none; border: 1px solid var(--gold); border-radius: 50%; content: ""; box-shadow: 0 0 0 4px rgba(201,167,125,.09); }
+    .signature { display: flex; align-items: center; gap: 12px; margin-top: 34px; color: #77756f; font-size: 8px; letter-spacing: .13em; text-transform: uppercase; }
+    .signature svg { width: 39px; height: 41px; color: var(--gold); }
+
+    .practice { position: relative; padding: 115px 7.2vw 130px; overflow: hidden; color: var(--ivory); background: var(--navy); }
+    .practice:before { position: absolute; inset: 0; opacity: .11; background-image: url("data:image/svg+xml,%3Csvg width='96' height='108' viewBox='0 0 96 108' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M48 3 91 28v50l-43 25L5 78V28L48 3Zm0 12L15 34v38l33 19 33-19V34L48 15Z' fill='none' stroke='%23c9a77d' stroke-width='1'/%3E%3Cpath d='M48 31c-4 8-11 12-11 19 0 5 4 8 11 8s11-3 11-8c0-7-7-11-11-19Z' fill='none' stroke='%23c9a77d' stroke-width='1'/%3E%3C/svg%3E"); background-size: 96px 108px; content: ""; pointer-events: none; }
+    .practice:after { position: absolute; top: -220px; right: -120px; width: 510px; height: 510px; border-radius: 50%; background: radial-gradient(circle,rgba(201,167,125,.14),rgba(201,167,125,0) 67%); content: ""; }
+    .practice-head { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 35px; margin: 0 3vw 55px; }
+    .practice-head .section-label { color: var(--gold-bright); }
+    .practice-head h2 { max-width: 630px; }
+    .practice-head h2 em { color: var(--gold-bright); }
+    .practice-head p { max-width: 270px; margin: 0 0 5px; color: #c0c0bd; font-size: 10px; line-height: 1.9; }
+    .practice-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; perspective: 1200px; }
+    .practice-card { position: relative; display: flex; min-height: 265px; flex-direction: column; padding: 26px 25px 22px; overflow: hidden; background: linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035)); border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px rgba(255,255,255,.09),0 18px 35px rgba(5,10,22,.09); backdrop-filter: blur(11px); transform-style: preserve-3d; transition: background .35s,border-color .35s,box-shadow .35s,transform .35s var(--ease); }
+    .practice-card:hover { background: linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.055)); border-color: rgba(227,197,154,.51); box-shadow: inset 0 1px rgba(255,255,255,.16),0 22px 45px rgba(5,10,22,.24); }
+    .practice-card:after { position: absolute; right: -35px; bottom: -48px; width: 142px; height: 142px; border: 1px solid rgba(227,197,154,.11); border-radius: 50%; box-shadow: 0 0 0 22px rgba(227,197,154,.025),0 0 0 48px rgba(227,197,154,.02); content: ""; pointer-events: none; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 29px; }
+    .card-icon { display: grid; width: 43px; height: 43px; place-items: center; color: var(--gold-bright); border: 1px solid rgba(227,197,154,.45); border-radius: 50%; background: radial-gradient(circle at 33% 25%,rgba(255,255,255,.16),rgba(255,255,255,.02)); box-shadow: inset 0 1px rgba(255,255,255,.2),0 7px 16px rgba(4,8,20,.12); }
+    .card-icon svg { width: 21px; height: 21px; }
+    .card-no { color: rgba(227,197,154,.7); font-family: var(--serif); font-size: 18px; }
+    .practice-card h3 { position: relative; z-index: 1; max-width: 210px; margin: 0 0 10px; color: var(--white); font-family: var(--serif); font-size: 27px; font-weight: 400; line-height: .95; }
+    .practice-card p { position: relative; z-index: 1; max-width: 280px; margin: 0; color: #c3c4c2; font-size: 9px; line-height: 1.85; }
+    .card-link { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; width: fit-content; margin-top: auto; padding-top: 19px; color: var(--gold-bright); font-size: 8px; letter-spacing: .13em; text-transform: uppercase; }
+    .card-link span { font-size: 14px; transition: transform .25s; }
+    .card-link:hover span { transform: translateX(4px); }
+
+    .approach { display: grid; grid-template-columns: .85fr 1.15fr; gap: 9vw; align-items: center; padding: 140px 10vw 150px; }
+    .approach-copy { max-width: 470px; }
+    .approach-copy .section-label { margin-bottom: 23px; }
+    .approach-copy p { margin-bottom: 29px; }
+    .approach-media { position: relative; height: 490px; }
+    .approach-media img { object-position: 50% 50%; filter: saturate(.7) contrast(1.04); }
+    .approach-media:after { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(25,35,62,.08),rgba(25,35,62,.52)); border: 1px solid rgba(255,255,255,.3); content: ""; }
+    .approach-photo-caption { position: absolute; z-index: 1; right: 25px; bottom: 23px; left: 25px; display: flex; align-items: end; justify-content: space-between; gap: 20px; color: var(--white); }
+    .approach-photo-caption strong { max-width: 260px; font-family: var(--serif); font-size: 28px; font-weight: 400; line-height: .95; }
+    .approach-photo-caption span { color: #ddd9d1; font-size: 7px; letter-spacing: .17em; text-align: right; text-transform: uppercase; }
+    .steps { position: relative; display: grid; gap: 0; margin-top: 36px; }
+    .steps:before { position: absolute; top: 22px; bottom: 25px; left: 17px; width: 1px; background: linear-gradient(var(--gold),rgba(201,167,125,.16)); content: ""; }
+    .step { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 14px; padding: 11px 0 16px; }
+    .step-no { position: relative; z-index: 1; display: grid; width: 35px; height: 35px; place-items: center; color: var(--gold); background: var(--ivory); border: 1px solid rgba(201,167,125,.58); border-radius: 50%; font-family: var(--serif); font-size: 16px; }
+    .step h3 { margin: 1px 0 5px; color: var(--navy); font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .step p { max-width: 380px; margin: 0; color: #777972; font-size: 9px; line-height: 1.75; }
+
+    .statement { position: relative; display: grid; min-height: 465px; grid-template-columns: 1fr .78fr; align-items: center; gap: 8vw; padding: 98px 11vw; overflow: hidden; color: var(--ivory); background: #222e4c; }
+    .statement:before { position: absolute; inset: 0; opacity: .31; background: linear-gradient(90deg,rgba(19,28,49,.92),rgba(19,28,49,.38)),url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85") center 45%/cover; content: ""; }
+    .statement:after { position: absolute; right: 11%; bottom: -75px; width: 280px; height: 280px; border: 1px solid rgba(227,197,154,.24); border-radius: 50%; box-shadow: 0 0 0 36px rgba(227,197,154,.035),0 0 0 78px rgba(227,197,154,.028); content: ""; pointer-events: none; }
+    .statement-copy, .statement-quote { position: relative; z-index: 1; }
+    .statement-copy .section-label { color: var(--gold-bright); }
+    .statement-copy h2 { max-width: 620px; }
+    .statement-copy h2 em { color: var(--gold-bright); }
+    .statement-copy p { max-width: 440px; margin: 23px 0 0; color: #d0d0cd; font-size: 10px; line-height: 1.9; }
+    .statement-quote { padding: 29px 0 29px 28px; border-left: 1px solid rgba(227,197,154,.7); }
+    .statement-quote p { max-width: 380px; margin: 0; color: #f4f1eb; font-family: var(--serif); font-size: clamp(28px,3.1vw,42px); font-weight: 300; letter-spacing: -.02em; line-height: .98; }
+    .statement-quote span { display: block; margin-top: 22px; color: var(--gold-bright); font-size: 7px; letter-spacing: .18em; text-transform: uppercase; }
+
+    .insights { padding: 120px 7.2vw 126px; background: #ece8e0; }
+    .insights-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin: 0 3vw 47px; }
+    .insights-head h2 { max-width: 600px; }
+    .insights-head p { max-width: 255px; margin: 0 0 4px; color: #747671; font-size: 9px; line-height: 1.9; }
+    .insight-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+    .insight-card { display: flex; min-height: 380px; flex-direction: column; background: var(--white); box-shadow: 0 16px 30px rgba(41,45,54,.055); transition: transform .35s var(--ease),box-shadow .35s; }
+    .insight-card:hover { transform: translateY(-6px); box-shadow: 0 22px 42px rgba(41,45,54,.12); }
+    .insight-photo { position: relative; height: 198px; overflow: hidden; }
+    .insight-photo:after { position: absolute; inset: 0; background: linear-gradient(180deg,transparent 55%,rgba(15,23,42,.32)); content: ""; }
+    .insight-photo img { transition: transform .8s var(--ease); filter: saturate(.7); }
+    .insight-card:hover .insight-photo img { transform: scale(1.055); }
+    .insight-index { position: absolute; z-index: 1; top: 15px; left: 15px; display: grid; width: 31px; height: 31px; place-items: center; color: var(--white); background: rgba(25,35,62,.66); border: 1px solid rgba(255,255,255,.5); border-radius: 50%; font-family: var(--serif); font-size: 14px; backdrop-filter: blur(8px); }
+    .insight-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 22px 22px 20px; }
+    .insight-category { color: #967d5f; font-size: 7px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .insight-body h3 { margin: 12px 0 9px; color: var(--navy); font-family: var(--serif); font-size: 28px; font-weight: 400; line-height: .95; }
+    .insight-body p { margin: 0 0 21px; color: #747671; font-size: 9px; line-height: 1.8; }
+    .insight-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: var(--navy); font-size: 7px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .insight-link span { color: #a27e55; font-size: 14px; transition: transform .25s; }
+    .insight-link:hover span { transform: translateX(4px); }
+
+    .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 9vw; padding: 130px 10vw 138px; }
+    .faq-intro { max-width: 420px; }
+    .faq-intro p { margin: 24px 0; color: #737570; font-size: 10px; line-height: 1.9; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary { position: relative; display: flex; min-height: 65px; align-items: center; justify-content: space-between; gap: 20px; padding: 13px 3px; color: var(--navy); font-family: var(--serif); font-size: 21px; list-style: none; cursor: pointer; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:after { display: grid; width: 26px; height: 26px; flex: none; place-items: center; color: #92785a; border: 1px solid rgba(201,167,125,.55); border-radius: 50%; content: "+"; font-family: var(--sans); font-size: 14px; font-weight: 300; transition: transform .25s,background .25s; }
+    .faq-item[open] summary:after { color: var(--ivory); background: var(--navy); transform: rotate(45deg); }
+    .faq-answer { max-width: 560px; padding: 0 35px 19px 3px; color: #737570; font-size: 9px; line-height: 1.9; }
+
+    .contact { position: relative; display: grid; grid-template-columns: .82fr 1.18fr; gap: 8vw; padding: 112px 9.5vw 105px; overflow: hidden; color: var(--ivory); background: var(--navy); }
+    .contact:before { position: absolute; top: -240px; left: -170px; width: 580px; height: 580px; border: 1px solid rgba(227,197,154,.11); border-radius: 50%; box-shadow: 0 0 0 42px rgba(227,197,154,.025),0 0 0 97px rgba(227,197,154,.02); content: ""; pointer-events: none; }
+    .contact:after { position: absolute; right: 7%; bottom: -240px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle,rgba(201,167,125,.12),transparent 67%); content: ""; pointer-events: none; }
+    .contact-copy, .contact-panel { position: relative; z-index: 1; }
+    .contact-copy .section-label { color: var(--gold-bright); }
+    .contact-copy h2 { max-width: 480px; }
+    .contact-copy h2 em { color: var(--gold-bright); }
+    .contact-copy > p { max-width: 370px; margin: 25px 0 35px; color: #c4c6c5; font-size: 10px; line-height: 1.95; }
+    .contact-detail { display: flex; align-items: center; gap: 13px; margin: 17px 0; color: #d8d6d0; font-size: 9px; }
+    .contact-detail svg { width: 18px; height: 18px; flex: none; color: var(--gold-bright); }
+    .contact-panel { padding: 28px 30px 25px; background: linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.038)); border: 1px solid rgba(255,255,255,.19); box-shadow: 0 26px 70px rgba(5,9,19,.27),inset 0 1px rgba(255,255,255,.12); backdrop-filter: blur(20px); }
+    .contact-panel:before { position: absolute; inset: 8px; border: 1px solid rgba(227,197,154,.08); content: ""; pointer-events: none; }
+    .form-head { position: relative; display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+    .form-head h3 { margin: 0; color: var(--white); font-family: var(--serif); font-size: 29px; font-weight: 400; line-height: .9; }
+    .form-head span { color: var(--gold-bright); font-size: 7px; letter-spacing: .17em; text-align: right; text-transform: uppercase; }
+    .contact-form { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 17px 15px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #b9b9b6; font-size: 7px; letter-spacing: .16em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 43px; padding: 11px 12px; color: var(--white); background: rgba(10,17,33,.26); border: 1px solid rgba(255,255,255,.18); border-radius: 0; outline: none; font-size: 9px; transition: border-color .2s,background .2s; }
+    .field input::placeholder, .field textarea::placeholder { color: #989b9d; }
+    .field select { color: #d7d6d2; }
+    .field select option { color: var(--navy); background: var(--white); }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold-bright); background: rgba(10,17,33,.4); }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .form-submit { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 2px; }
+    .form-submit small { max-width: 220px; color: #a9aaa8; font-size: 7px; line-height: 1.6; }
+    .form-submit .button { min-height: 43px; padding: 0 15px; cursor: pointer; }
+    .form-status { grid-column: 1 / -1; min-height: 0; margin: 0; color: var(--gold-bright); font-size: 9px; line-height: 1.6; }
+    .form-status:empty { display: none; }
+    .contact-note { position: relative; margin: 19px 0 0; color: #a8aaa8; font-size: 7px; line-height: 1.7; }
+
+    .site-footer { padding: 52px 7vw 23px; color: #d0d0cc; background: #121a30; }
+    .footer-main { display: grid; grid-template-columns: 1.2fr .75fr .75fr 1fr; gap: 45px; padding-bottom: 42px; }
+    .footer-brand .brand { margin-bottom: 19px; }
+    .footer-brand p { max-width: 250px; margin: 0; color: #aaa9a4; font-size: 8px; line-height: 1.9; }
+    .footer-col h3 { margin: 0 0 18px; color: var(--gold-bright); font-size: 7px; letter-spacing: .2em; text-transform: uppercase; }
+    .footer-col a, .footer-col p { display: block; margin: 10px 0; color: #c2c1bd; font-size: 8px; line-height: 1.7; transition: color .2s; }
+    .footer-col a:hover { color: var(--gold-bright); }
+    .footer-legal { display: flex; justify-content: space-between; gap: 30px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); color: #979a9d; font-size: 7px; line-height: 1.7; }
+    .footer-legal p { max-width: 700px; margin: 0; }
+    .footer-legal span { flex: none; color: var(--gold-bright); letter-spacing: .08em; }
+    .reveal { opacity: 0; transform: translateY(25px); transition: opacity .75s var(--ease),transform .75s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .08s; }
+    .reveal-delay-2 { transition-delay: .16s; }
+    .reveal-delay-3 { transition-delay: .24s; }
+    .mobile-contact { display: none; }
+    @media (max-width: 980px) {
+      .site-header { padding: 0 4vw; }
+      .nav-links { gap: 15px; font-size: 8px; }
+      .nav-cta { padding: 12px; }
+      .hero-copy { padding-left: 7vw; }
+      .hero-meta { left: 7vw; }
+      .intro, .approach, .faq { gap: 6vw; padding-right: 7vw; padding-left: 7vw; }
+      .contact { gap: 5vw; padding-right: 7vw; padding-left: 7vw; }
+      .practice { padding-right: 5vw; padding-left: 5vw; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 72px; }
+      .site-header { height: 70px; padding: 0 20px; }
+      .brand-mark { width: 34px; height: 40px; }
+      .brand-name { font-size: 23px; }
+      .brand-sub { font-size: 6px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { position: fixed; top: 70px; right: 0; left: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 16px 22px 25px; background: rgba(25,35,62,.985); border-bottom: 1px solid rgba(227,197,154,.3); opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity .25s,transform .25s; }
+      .nav-links.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      .nav-links a { padding: 14px 2px; border-bottom: 1px solid rgba(255,255,255,.09); font-size: 9px; }
+      .nav-links a:after { display: none; }
+      .nav-cta { display: none; }
+      .mobile-contact { display: inline-flex; margin-top: 14px; padding: 14px; justify-content: center; color: var(--navy); background: var(--gold-bright); font-size: 8px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+      .hero { min-height: auto; grid-template-columns: 1fr; }
+      .hero-copy { min-height: 565px; padding: 78px 25px 100px; }
+      .hero-copy:before { top: -4%; left: -42vw; width: 88vw; }
+      h1 { max-width: 570px; font-size: clamp(59px,14vw,94px); }
+      .hero-description { max-width: 340px; }
+      .hero-meta { bottom: 25px; left: 25px; }
+      .hero-visual { min-height: 480px; }
+      .hero-visual:before { background: linear-gradient(180deg,var(--navy) 0,rgba(25,35,62,.15) 30%,rgba(25,35,62,.04) 60%,rgba(14,22,41,.52)); }
+      .hero-visual:after { inset: 14px; }
+      .hero-seal { top: 8%; right: 8%; width: 77px; height: 77px; }
+      .hero-seal svg { width: 40px; }
+      .hero-glass { right: 27px; bottom: 34px; width: min(282px,75vw); }
+      .hero-image-note { right: 12px; bottom: 32px; }
+      .bubble-a { top: 30%; left: 6%; width: 56px; height: 56px; }
+      .intro { grid-template-columns: 1fr; gap: 54px; padding: 90px 24px 100px; }
+      .intro-photo { height: min(120vw,520px); margin: 0 18px 0 0; }
+      .intro-copy { max-width: none; }
+      .intro:after { right: -8vw; bottom: 34%; font-size: 330px; }
+      .practice { padding: 85px 20px 90px; }
+      .practice-head { align-items: start; flex-direction: column; margin: 0 2px 34px; }
+      .practice-head p { max-width: 400px; margin-top: 2px; }
+      .practice-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .practice-card { min-height: 250px; padding: 20px 17px 18px; }
+      .practice-card h3 { font-size: 24px; }
+      .practice-card p { font-size: 8px; }
+      .approach { grid-template-columns: 1fr; gap: 48px; padding: 92px 24px 100px; }
+      .approach-media { order: -1; height: min(80vw,440px); }
+      .approach-copy { max-width: 600px; }
+      .statement { min-height: auto; grid-template-columns: 1fr; gap: 39px; padding: 85px 26px; }
+      .statement:after { right: -155px; bottom: -152px; }
+      .statement-quote { max-width: 500px; }
+      .insights { padding: 90px 20px 95px; }
+      .insights-head { align-items: start; flex-direction: column; margin: 0 2px 30px; }
+      .insights-head p { max-width: 420px; }
+      .insight-grid { grid-template-columns: 1fr; gap: 13px; }
+      .insight-card { min-height: auto; }
+      .insight-photo { height: 230px; }
+      .insight-body { min-height: 190px; }
+      .faq { grid-template-columns: 1fr; gap: 36px; padding: 90px 24px 98px; }
+      .faq-intro { max-width: 540px; }
+      .contact { grid-template-columns: 1fr; gap: 40px; padding: 85px 20px 76px; }
+      .contact-copy > p { margin: 20px 0 25px; }
+      .contact-panel { padding: 23px 19px 20px; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 30px 24px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-legal { flex-direction: column; gap: 9px; }
+    }
+    @media (max-width: 430px) {
+      .hero-copy { min-height: 530px; }
+      h1 { font-size: 59px; }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 17px; }
+      .hero-visual { min-height: 410px; }
+      .practice-grid { grid-template-columns: 1fr; }
+      .practice-card { min-height: 224px; }
+      .intro-list { grid-template-columns: 1fr; }
+      .contact-form { grid-template-columns: 1fr; }
+      .field.full, .form-submit, .form-status { grid-column: auto; }
+      .form-head { align-items: start; flex-direction: column; }
+      .form-head span { text-align: left; }
+      .form-submit { align-items: flex-start; flex-direction: column; }
+      .form-submit small { max-width: none; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="topline" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Átrio Advocacia, início">
+      <svg class="brand-mark" viewBox="0 0 54 60" role="img" aria-label="Símbolo Átrio: balança e pena">
+        <defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1d9b0"/><stop offset=".48" stop-color="#b58d61"/><stop offset="1" stop-color="#f4dcb6"/></linearGradient></defs>
+        <g fill="none" stroke="url(#metal)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M27 8v40M12 18h30M27 12h.1M27 48 20 39h14l-7 9Z"/>
+          <path d="m15 18-7 12h14L15 18Zm24 0-7 12h14l-7-12ZM8 30c0 4 3 6 7 6s7-2 7-6m12 0c0 4 3 6 7 6s7-2 7-6"/>
+          <path d="M23 53c1-2 2-3 4-5 2 2 3 3 4 5l-4 4-4-4Z"/>
+          <circle cx="27" cy="4.5" r="2.2"/>
+        </g>
+      </svg>
+      <span class="brand-copy"><span class="brand-name">Átrio</span><span class="brand-sub">Advocacia estratégica</span></span>
+    </a>
+    <nav class="nav-links" id="primary-nav" aria-label="Navegação principal">
+      <a href="#escritorio">O escritório</a>
+      <a href="#atuacao">Atuação</a>
+      <a href="#abordagem">Abordagem</a>
+      <a href="#insights">Perspectivas</a>
+      <a class="mobile-contact" href="#contato">Agendar conversa <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="nav-cta" href="#contato">Agendar conversa <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu"><i aria-hidden="true"></i>Menu</button>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="hero-kicker eyebrow">Direito com visão de conjunto</div>
+        <h1 id="hero-title">Estratégia<br>firme.<br><em>Relações</em><br>de confiança.</h1>
+        <p class="hero-description">Assessoria jurídica próxima e criteriosa para empresas, famílias e pessoas que precisam decidir com clareza.</p>
+        <div class="hero-actions">
+          <a class="button" href="#contato">Converse com a Átrio <span class="button-arrow" aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#escritorio">Conheça o escritório</a>
+        </div>
+        <div class="hero-meta eyebrow">Presença em cada decisão · Brasil</div>
+      </div>
+      <div class="hero-visual" id="hero-visual">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1800&q=88" alt="Retrato editorial de um profissional em traje formal, usado como imagem de conceito" fetchpriority="high">
+        <div class="hero-bubble bubble-a" aria-hidden="true"></div>
+        <div class="hero-bubble bubble-b" aria-hidden="true"></div>
+        <div class="hero-bubble bubble-c" aria-hidden="true"></div>
+        <div class="hero-seal" aria-hidden="true">
+          <svg viewBox="0 0 54 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M27 8v40M12 18h30M27 12h.1M27 48 20 39h14l-7 9Z"/>
+            <path d="m15 18-7 12h14L15 18Zm24 0-7 12h14l-7-12ZM8 30c0 4 3 6 7 6s7-2 7-6m12 0c0 4 3 6 7 6s7-2 7-6"/>
+            <circle cx="27" cy="4.5" r="2.2"/>
+          </svg>
+        </div>
+        <div class="hero-glass">
+          <span class="glass-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16M5 7h14M7 7l-4 7h8L7 7Zm10 0-4 7h8l-4-7ZM3 14c0 2.1 1.8 3.5 4 3.5s4-1.4 4-3.5m2 0c0 2.1 1.8 3.5 4 3.5s4-1.4 4-3.5M8 22h8"/></svg>
+          </span>
+          <span class="glass-copy"><strong>Clareza antes do próximo passo</strong><span>Escuta, contexto e orientação para escolhas mais conscientes.</span></span>
+        </div>
+        <span class="hero-image-note">Átrio · uma presença que orienta</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Princípios de atuação">
+      <div class="marquee-track" aria-hidden="true">
+        <span class="marquee-item">Estratégia <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+        <span class="marquee-item">Confiança <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+        <span class="marquee-item">Critério <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+        <span class="marquee-item">Patrimônio <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+        <span class="marquee-item">Negócios <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+        <span class="marquee-item">Pessoas <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+        <span class="marquee-item">Estratégia <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+        <span class="marquee-item">Confiança <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+        <span class="marquee-item">Critério <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+        <span class="marquee-item">Patrimônio <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+        <span class="marquee-item">Negócios <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+        <span class="marquee-item">Pessoas <svg viewBox="0 0 20 24" fill="none"><path d="M10 2c-1.5 4-5 6-5 10 0 3 2 5 5 5s5-2 5-5c0-4-3.5-6-5-10Z" stroke="currentColor"/></svg></span>
+      </div>
+    </div>
+
+    <section class="intro" id="escritorio" aria-labelledby="intro-title">
+      <div class="intro-photo reveal">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=86" alt="Ambiente de escritório contemporâneo com luz natural e materiais sóbrios" loading="lazy">
+        <div class="photo-caption">Um espaço de escuta <small>Átrio · escritório conceito</small></div>
+      </div>
+      <div class="intro-copy reveal reveal-delay-1">
+        <div class="section-label eyebrow">O escritório · 01</div>
+        <h2 id="intro-title">Direito com<br>visão de <em>conjunto.</em></h2>
+        <p>Na Átrio, cada questão é vista dentro do seu contexto. A gente combina análise técnica, compreensão do negócio e conversa direta para construir caminhos jurídicos coerentes com a realidade de cada cliente.</p>
+        <p>Trabalhamos lado a lado com quem empreende, administra patrimônio ou enfrenta uma decisão importante. Com atenção aos detalhes e uma visão clara das consequências.</p>
+        <ul class="intro-list">
+          <li>Atendimento próximo e responsável</li>
+          <li>Estratégia alinhada ao contexto</li>
+          <li>Comunicação clara em cada etapa</li>
+          <li>Prevenção e atuação contenciosa</li>
+        </ul>
+        <a class="text-link" href="#abordagem">Conheça nossa abordagem</a>
+        <div class="signature" aria-label="Assinatura visual da Átrio">
+          <svg viewBox="0 0 54 60" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 8v40M12 18h30M27 12v-3m0 39-7-9h14l-7 9ZM15 18 8 30h14l-7-12Zm24 0-7 12h14l-7-12ZM8 30c0 4 3 6 7 6s7-2 7-6m12 0c0 4 3 6 7 6s7-2 7-6"/></svg>
+          <span>Critério em cada análise<br>presença em cada conversa</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice" id="atuacao" aria-labelledby="practice-title">
+      <div class="practice-head reveal">
+        <div>
+          <div class="section-label eyebrow">Áreas de atuação · 02</div>
+          <h2 id="practice-title">Conhecimento<br>que encontra <em>contexto.</em></h2>
+        </div>
+        <p>Frentes jurídicas conectadas entre si, com atenção às prioridades e aos riscos de cada situação.</p>
+      </div>
+      <div class="practice-grid">
+        <article class="practice-card reveal">
+          <div class="card-top"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-6h6v6M8 9h.01M16 9h.01"/></svg></span><span class="card-no">01</span></div>
+          <h3>Empresarial<br>e societário</h3><p>Estruturação, governança, relações entre sócios e apoio jurídico às decisões do negócio.</p>
+          <a class="card-link" href="#contato">Saiba mais <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="practice-card reveal reveal-delay-1">
+          <div class="card-top"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6M10 16h6M4 7v14"/></svg></span><span class="card-no">02</span></div>
+          <h3>Contratos e<br>negociações</h3><p>Elaboração, revisão e negociação de instrumentos com objetivos, riscos e responsabilidades bem definidos.</p>
+          <a class="card-link" href="#contato">Saiba mais <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="practice-card reveal reveal-delay-2">
+          <div class="card-top"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span class="card-no">03</span></div>
+          <h3>Contencioso<br>estratégico</h3><p>Análise de cenários, condução de disputas e acompanhamento atento de cada etapa do processo.</p>
+          <a class="card-link" href="#contato">Saiba mais <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="practice-card reveal">
+          <div class="card-top"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-6 7 6v12M9 13h6M9 17h6"/></svg></span><span class="card-no">04</span></div>
+          <h3>Imobiliário e<br>patrimônio</h3><p>Suporte em transações, locações, organização patrimonial e questões ligadas a imóveis.</p>
+          <a class="card-link" href="#contato">Saiba mais <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="practice-card reveal reveal-delay-1">
+          <div class="card-top"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4zM8 21h8M12 17v4M8 9h8M8 13h5"/></svg></span><span class="card-no">05</span></div>
+          <h3>Trabalhista<br>empresarial</h3><p>Orientação preventiva, relações de trabalho e acompanhamento de demandas trabalhistas.</p>
+          <a class="card-link" href="#contato">Saiba mais <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="practice-card reveal reveal-delay-2">
+          <div class="card-top"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5M9 17l3-2 3 2"/></svg></span><span class="card-no">06</span></div>
+          <h3>Privacidade e<br>tecnologia</h3><p>Privacidade, proteção de dados, contratos digitais e questões jurídicas de inovação.</p>
+          <a class="card-link" href="#contato">Saiba mais <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="approach" id="abordagem" aria-labelledby="approach-title">
+      <div class="approach-copy reveal">
+        <div class="section-label eyebrow">Como trabalhamos · 03</div>
+        <h2 id="approach-title">Um caminho<br>pensado <em>junto.</em></h2>
+        <p>Boa orientação jurídica começa com escuta. Depois, ganha forma em uma leitura cuidadosa do cenário e em próximos passos explicados sem rodeios.</p>
+        <div class="steps">
+          <div class="step"><span class="step-no">01</span><div><h3>Entender o contexto</h3><p>Ouvimos o que está em jogo, os objetivos e as limitações do caso.</p></div></div>
+          <div class="step"><span class="step-no">02</span><div><h3>Mapear possibilidades</h3><p>Organizamos fatos, documentos, riscos e alternativas juridicamente pertinentes.</p></div></div>
+          <div class="step"><span class="step-no">03</span><div><h3>Agir com clareza</h3><p>Alinhamos a estratégia e mantemos o cliente informado ao longo do trabalho.</p></div></div>
+        </div>
+      </div>
+      <div class="approach-media reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1300&q=86" alt="Duas profissionais analisando documentos e conversando em uma mesa de trabalho" loading="lazy">
+        <div class="approach-photo-caption"><strong>Uma conversa bem conduzida muda o ponto de partida.</strong><span>Átrio<br>escuta · análise · ação</span></div>
+      </div>
+    </section>
+
+    <section class="statement" aria-labelledby="statement-title">
+      <div class="statement-copy reveal">
+        <div class="section-label eyebrow">Nosso princípio · 04</div>
+        <h2 id="statement-title">A melhor estratégia<br>é a que faz sentido<br><em>na vida real.</em></h2>
+        <p>Direito não acontece isolado. Cada escolha tem pessoas, negócios e patrimônio ao redor. Nosso trabalho é enxergar as conexões e apoiar decisões bem informadas.</p>
+      </div>
+      <blockquote class="statement-quote reveal reveal-delay-1">
+        <p>“Clareza para decidir. Presença para seguir.”</p>
+        <span>Uma ideia que orienta a Átrio</span>
+      </blockquote>
+    </section>
+
+    <section class="insights" id="insights" aria-labelledby="insights-title">
+      <div class="insights-head reveal">
+        <div><div class="section-label eyebrow">Caderno Átrio · 05</div><h2 id="insights-title">Perspectivas para<br><em>seguir pensando.</em></h2></div>
+        <p>Ideias e temas jurídicos para acompanhar mudanças, organizar escolhas e abrir boas conversas.</p>
+      </div>
+      <div class="insight-grid">
+        <article class="insight-card reveal">
+          <div class="insight-photo"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1100&q=84" alt="Documentos organizados sobre uma mesa para revisão" loading="lazy"><span class="insight-index">01</span></div>
+          <div class="insight-body"><span class="insight-category">Negócios · Contratos</span><h3>O contrato como ferramenta de diálogo</h3><p>Boas cláusulas organizam expectativas, responsabilidades e a forma de lidar com imprevistos.</p><a class="insight-link" href="#contato">Converse sobre o tema <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="insight-card reveal reveal-delay-1">
+          <div class="insight-photo"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=84" alt="Sala de reuniões iluminada em um ambiente corporativo" loading="lazy"><span class="insight-index">02</span></div>
+          <div class="insight-body"><span class="insight-category">Governança · Empresa</span><h3>Decidir melhor começa por organizar</h3><p>Rotinas claras de governança ajudam a tornar as decisões empresariais mais consistentes.</p><a class="insight-link" href="#contato">Converse sobre o tema <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="insight-card reveal reveal-delay-2">
+          <div class="insight-photo"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=84" alt="Profissional trabalhando com tecnologia e dados em uma tela" loading="lazy"><span class="insight-index">03</span></div>
+          <div class="insight-body"><span class="insight-category">Tecnologia · Privacidade</span><h3>Privacidade precisa caber na rotina</h3><p>Uma abordagem prática de dados começa nas operações reais e nas responsabilidades de cada equipe.</p><a class="insight-link" href="#contato">Converse sobre o tema <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq" id="duvidas" aria-labelledby="faq-title">
+      <div class="faq-intro reveal">
+        <div class="section-label eyebrow">Antes de conversar · 06</div>
+        <h2 id="faq-title">Perguntas<br>que abrem <em>caminhos.</em></h2>
+        <p>Um primeiro contato serve para entender o contexto, esclarecer dúvidas iniciais e avaliar os próximos passos possíveis.</p>
+        <a class="text-link" href="#contato">Fale com a Átrio</a>
+      </div>
+      <div class="faq-list reveal reveal-delay-1">
+        <details class="faq-item"><summary>Como funciona o primeiro contato?</summary><div class="faq-answer">Você apresenta brevemente o assunto e a equipe avalia se a demanda se encaixa nas frentes de atuação. Havendo interesse mútuo, são combinados escopo, documentos e condições antes do início de qualquer trabalho.</div></details>
+        <details class="faq-item"><summary>É possível conversar à distância?</summary><div class="faq-answer">Sim. O atendimento pode ser organizado por reunião online ou presencial, conforme a natureza do assunto e a disponibilidade das pessoas envolvidas.</div></details>
+        <details class="faq-item"><summary>Que informações ajudam na análise inicial?</summary><div class="faq-answer">Um resumo objetivo do contexto e os documentos diretamente relacionados costumam ajudar. Evite enviar informações sensíveis antes de combinar um canal seguro de atendimento.</div></details>
+        <details class="faq-item"><summary>O escritório pode garantir um resultado?</summary><div class="faq-answer">Não. Resultados dependem de fatos, provas, decisões de terceiros e outros fatores. Uma orientação responsável explica possibilidades e riscos sem prometer êxito.</div></details>
+        <details class="faq-item"><summary>Como são definidos honorários e escopo?</summary><div class="faq-answer">O escopo, os honorários e a forma de trabalho devem ser apresentados e acordados antes do início dos serviços, considerando as características de cada demanda.</div></details>
+      </div>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="contact-title">
+      <div class="contact-copy reveal">
+        <div class="section-label eyebrow">Contato · 07</div>
+        <h2 id="contact-title">Vamos começar<br>pela <em>conversa?</em></h2>
+        <p>Compartilhe um resumo do que precisa. A equipe poderá entender o contexto e indicar o próximo passo para uma conversa inicial.</p>
+        <div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg><span>São Paulo · atendimento presencial e remoto</span></div>
+        <div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Conversas mediante agendamento</span></div>
+      </div>
+      <div class="contact-panel reveal reveal-delay-1">
+        <div class="form-head"><h3>Conte-nos um pouco.</h3><span>Primeiro contato<br>sem compromisso</span></div>
+        <form class="contact-form" id="contact-form">
+          <div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" type="text" placeholder="Como podemos chamar você?" autocomplete="name" required></div>
+          <div class="field"><label for="email">Seu e-mail</label><input id="email" name="email" type="email" placeholder="voce@email.com" autocomplete="email" required></div>
+          <div class="field full"><label for="area">Assunto principal</label><select id="area" name="area" required><option value="" selected disabled>Selecione uma área</option><option>Empresarial e societário</option><option>Contratos e negociações</option><option>Contencioso estratégico</option><option>Imobiliário e patrimônio</option><option>Trabalhista empresarial</option><option>Privacidade e tecnologia</option><option>Outro assunto</option></select></div>
+          <div class="field full"><label for="mensagem">Resumo do contexto</label><textarea id="mensagem" name="mensagem" placeholder="Descreva brevemente como podemos ajudar. Não inclua dados sensíveis neste protótipo." required></textarea></div>
+          <div class="form-submit"><small>Ao continuar, você concorda em usar estas informações apenas para esta demonstração local.</small><button class="button" type="submit">Solicitar conversa <span class="button-arrow" aria-hidden="true">↗</span></button></div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="contact-note">Protótipo demonstrativo: o formulário não envia nem armazena informações.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#inicio" aria-label="Átrio Advocacia, voltar ao início">
+          <svg class="brand-mark" viewBox="0 0 54 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M27 8v40M12 18h30M27 12v-3m0 39-7-9h14l-7 9ZM15 18 8 30h14l-7-12Zm24 0-7 12h14l-7-12ZM8 30c0 4 3 6 7 6s7-2 7-6m12 0c0 4 3 6 7 6s7-2 7-6"/></svg>
+          <span class="brand-copy"><span class="brand-name">Átrio</span><span class="brand-sub">Advocacia estratégica</span></span>
+        </a>
+        <p>Direito com visão de conjunto. Uma presença cuidadosa para decisões que importam.</p>
+      </div>
+      <div class="footer-col"><h3>Explore</h3><a href="#escritorio">O escritório</a><a href="#atuacao">Áreas de atuação</a><a href="#abordagem">Como trabalhamos</a><a href="#insights">Perspectivas</a></div>
+      <div class="footer-col"><h3>Atuação</h3><a href="#atuacao">Empresarial e societário</a><a href="#atuacao">Contratos e negociações</a><a href="#atuacao">Contencioso estratégico</a><a href="#atuacao">Privacidade e tecnologia</a></div>
+      <div class="footer-col"><h3>Converse</h3><p>São Paulo · Brasil</p><p>Atendimento presencial e remoto, mediante agendamento.</p><a href="#contato">Solicitar conversa ↗</a></div>
+    </div>
+    <div class="footer-legal">
+      <p>Átrio é uma marca fictícia criada para este protótipo. O conteúdo é demonstrativo, não constitui aconselhamento jurídico e não representa oferta de serviços reais. Resultados não são garantidos.</p>
+      <span>© <span id="year"></span> Átrio · Advocacia estratégica</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var menu = document.querySelector('.menu-toggle');
+      var nav = document.querySelector('.nav-links');
+      var closeMenu = function () {
+        if (!menu || !nav) return;
+        menu.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-label', 'Abrir menu');
+        nav.classList.remove('is-open');
+        document.body.classList.remove('menu-open');
+      };
+      if (menu && nav) {
+        menu.addEventListener('click', function () {
+          var open = menu.getAttribute('aria-expanded') !== 'true';
+          menu.setAttribute('aria-expanded', String(open));
+          menu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+          nav.classList.toggle('is-open', open);
+          document.body.classList.toggle('menu-open', open);
+        });
+        nav.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeMenu); });
+        document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeMenu(); });
+      }
+
+      var revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .12, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach(function (item) { observer.observe(item); });
+      } else {
+        revealItems.forEach(function (item) { item.classList.add('is-visible'); });
+      }
+
+      var finePointer = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+      var hero = document.getElementById('hero-visual');
+      if (hero && finePointer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var seal = hero.querySelector('.hero-seal');
+        hero.addEventListener('pointermove', function (event) {
+          var rect = hero.getBoundingClientRect();
+          var x = (event.clientX - rect.left) / rect.width - .5;
+          var y = (event.clientY - rect.top) / rect.height - .5;
+          if (seal) seal.style.transform = 'perspective(600px) rotateY(' + (-16 + x * 12) + 'deg) rotateX(' + (-y * 9) + 'deg) rotateZ(-9deg)';
+        });
+        hero.addEventListener('pointerleave', function () {
+          if (seal) seal.style.transform = '';
+        });
+      }
+
+      if (finePointer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.practice-card').forEach(function (card) {
+          card.addEventListener('pointermove', function (event) {
+            var rect = card.getBoundingClientRect();
+            var x = (event.clientX - rect.left) / rect.width - .5;
+            var y = (event.clientY - rect.top) / rect.height - .5;
+            card.style.transform = 'perspective(800px) rotateY(' + (x * 3.5) + 'deg) rotateX(' + (-y * 3.5) + 'deg) translateY(-2px)';
+          });
+          card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+        });
+      }
+
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('form-status');
+      if (form && status) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          status.textContent = 'Obrigado pelo interesse. Esta demonstração não enviou nem guardou os dados preenchidos.';
+          form.reset();
+        });
+      }
+      var year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+    }());
+  </script>
+</body>
+</html>
